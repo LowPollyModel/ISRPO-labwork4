@@ -1,1 +1,24 @@
+name: unitTests
 
+on: push
+
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+      
+    runs-on: ${{matrix.os}}
+
+    steps:
+      - name: Добавил код репозитория в runner
+        uses: actions/checkout@v7
+
+      - name: Стандартизируем версию python
+        uses: actions/setup-python@v7
+        with:
+          python-version:'3.14'
+
+      - name: Запуск тестов
+        run: python -m unittest discover -v
+        
